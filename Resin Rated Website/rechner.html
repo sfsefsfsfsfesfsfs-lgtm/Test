@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator · Resin Rated</title>
+<meta name="claude:search" content="Kalkulator des Test- und Labeling-Dienstes Resin Rated: Hash-Art, Sorte, Reinheit und vier Qualitätspunkte selbst einschätzen und sehen, welches Label wie Pink Label 6 Star herauskommen könnte, als Sticker, Siegel, Pill oder Label. Dunkles Design mit Neonfarben und Chrom-Effekt, mit Reset, Kopieren und Link zum Teilen.">
+<meta name="description" content="Schätze vorab, welches Label dein Hash bekommen könnte. Die offizielle Bewertung gibt es auf Anfrage.">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:title" content="Kalkulator · Resin Rated">
+<meta property="og:description" content="Hash-Art, Reinheit und vier Qualitätspunkte wählen und das passende Siegel bekommen.">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav scrolled" id="nav" data-solid>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Resin Rated Startseite"><span class="logo" data-logo></span><b class="w">Resin Rated</b></a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="index.html#ablauf">Ablauf</a><a href="index.html#labels">Labels</a><a href="index.html#pruefen">Siegel prüfen</a><a href="index.html#studien">Studien</a>
+    </nav>
+    <a class="btn btn-main btn-sm mag" href="rechner.html" aria-current="page">Kalkulator <span class="arr" aria-hidden="true">→</span></a>
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <a class="w" href="index.html">Start</a><a class="w" href="index.html#ablauf">Ablauf</a><a class="w" href="index.html#pruefen">Siegel prüfen</a><a class="w" href="index.html#studien">Studien</a><a class="btn btn-main" href="rechner.html">Kalkulator <span class="arr" aria-hidden="true">→</span></a>
+</div>
+
+<main id="main">
+  <section class="wrap calc-hero">
+    <p class="eyebrow rv">Kalkulator</p>
+    <h1 class="w rv" style="--d:.06s">Wo landet<br><span class="holo">dein Hash?</span></h1>
+    <p class="lead rv" style="--d:.12s">Schätz es selbst ein: Hash-Art, Sorte, Reinheit und vier Qualitätspunkte. Das Ergebnis ist eine Vorschau. Das offizielle Label mit Prüfnummer gibt es nach unserer Bewertung.</p>
+  </section>
+
+  <div class="wrap calc">
+    <aside class="result" id="result" aria-label="Ergebnis">
+      <div class="r-art" id="rArt"></div>
+      <div class="w r-name" id="rName">Noch kein Siegel</div>
+      <p class="r-sub" id="rSub">Wähle eine Hash-Art und deine Werte, dann erscheint es hier.</p>
+      <div class="r-row">
+        <div class="seg" role="group" aria-label="Format" id="fmtSeg">
+          <button aria-pressed="true" data-f="round">Rund</button><button aria-pressed="false" data-f="square">Eckig</button><button aria-pressed="false" data-f="pill">Pill</button><button aria-pressed="false" data-f="label">Label</button>
+        </div>
+        <div class="seg" role="group" aria-label="Look" id="lookSeg">
+          <button aria-pressed="true" data-l="full">Vollfarbe</button><button aria-pressed="false" data-l="black">Schwarz</button>
+        </div>
+      </div>
+      <div class="r-actions">
+        <button class="btn btn-ghost" id="reset" type="button">Reset</button>
+        <button class="btn btn-ghost" id="copy" type="button">Kopieren</button>
+        <button class="btn btn-main" id="share" type="button">Teilen</button>
+      </div>
+    </aside>
+
+    <div class="steps-c">
+      <section class="step" id="s1" aria-labelledby="h1t">
+        <div class="step-h"><span class="no">1</span><h2 class="w" id="h1t">Hash-Art</h2></div>
+        <p class="hint">Bestimmt die Reinheitsskala. Traditional geht bis 5 Sterne.</p>
+        <div class="opts" id="types" role="group" aria-labelledby="h1t"></div>
+      </section>
+      <section class="step" id="s2" aria-labelledby="h2t">
+        <div class="step-h"><span class="no">2</span><h2 class="w" id="h2t">Sorte</h2><span class="opt-tag">Optional</span></div>
+        <p class="hint" id="sortHint">Erst Hash-Art wählen. Die Sorte zeigt dir, welche Sterne typisch sind.</p>
+        <div class="opts" id="sorts" role="group" aria-labelledby="h2t"></div>
+      </section>
+      <section class="step" id="s3" aria-labelledby="h3t">
+        <div class="step-h"><span class="no">3</span><h2 class="w" id="h3t">Reinheit</h2></div>
+        <p class="hint" id="purHint">Erst Hash-Art wählen.</p>
+        <div class="opts" id="stars" role="group" aria-labelledby="h3t"></div>
+      </section>
+      <section class="step" id="s4" aria-labelledby="h4t">
+        <div class="step-h"><span class="no">4</span><h2 class="w" id="h4t">Qualität</h2></div>
+        <p class="hint">Vier Kriterien, zusammen 0 bis 10 Punkte. Die Summe ergibt die Farbe.</p>
+        <div class="crit" id="crit"></div>
+        <div class="meter"><span class="w" id="qsum">–</span><span class="hint" style="margin:0">/ 10</span><div class="bar"><i id="qbar"></i></div><span class="w" id="qtier" style="font-size:20px"></span></div>
+      </section>
+      <p class="note">Selbsteinschätzung, kein offizielles Label. Synthetische Cannabinoide sind weder zu sehen noch zu riechen. Sicherheit gibt nur Drug-Checking oder ein Testkit.</p>
+    </div>
+  </div>
+  <section class="sec" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="cta rv">
+        <p class="eyebrow">Bewertung anfragen</p>
+        <h2 class="w">Mach es offiziell.</h2>
+        <p class="lead">Das Ergebnis hier ist deine Schätzung. Das offizielle Label mit Prüfnummer gibt es nach unserer Bewertung.</p>
+        <div class="cta-row"><a class="btn btn-main mag" href="index.html#anfrage">Bewertung anfragen <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="dock" id="dock" aria-label="Ergebnis kurz"><span id="dockArt"></span><span class="w" id="dockName">Noch kein Siegel</span><a class="btn btn-main btn-sm" href="#result">Ansehen</a></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html" aria-label="Resin Rated Startseite"><span class="logo" data-logo></span><b class="w">Resin Rated</b></a>
+      <p>Hash Testing &amp; Labeling. Zwei Werte, ein Siegel, eine Prüfnummer.</p>
+    </div>
+    <nav aria-label="Seiten"><b>Service</b><a href="rechner.html">Kalkulator</a><a href="index.html#pruefen">Siegel prüfen</a><a href="index.html#anfrage">Bewertung anfragen</a></nav>
+    <nav aria-label="System"><b>Standard</b><a href="index.html#labels">Labels</a><a href="index.html#reinheit">Reinheit</a><a href="index.html#sorten">Sorten</a><a href="index.html#studien">Studien</a></nav>
+    <div class="fine"><span>© 2026 Resin Rated · Eigener Standard, keine staatliche Prüfung · Ab 18</span><span>Speichert nur deine letzte Eingabe in diesem Browser</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/brand.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/rechner.js"></script>
+</body>
+</html>
